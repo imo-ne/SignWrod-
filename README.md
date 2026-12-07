@@ -12,6 +12,7 @@ un autre ordinateur, comment vérifier qu'on obtient les mêmes résultats, et p
 ## Sommaire
 
 1. [En 30 secondes](#1-en-30-secondes)
+1bis. [**Reprendre directement, sans rien réentraîner**](#1bis-reprendre-directement-sans-rien-réentraîner)
 2. [Contexte et historique du projet](#2-contexte-et-historique-du-projet)
 3. [Lexique](#3-lexique)
 4. [Vue d'ensemble du pipeline](#4-vue-densemble-du-pipeline)
@@ -43,6 +44,30 @@ un autre ordinateur, comment vérifier qu'on obtient les mêmes résultats, et p
 - **Résultat principal** : sur des signeurs jamais vus, ≈ **80 %** des signes d'urgence sont reconnus avec
   ≈ **0,3 %** de fausses alarmes par vidéo ; en flux continu simulé, **78 %** détectés pour **≈ 5 fausses alarmes
   par heure**, délai médian **0,9 s**.
+
+## 1bis. Reprendre directement, sans rien réentraîner
+
+Les **modèles entraînés** et les **résultats** sont fournis : on peut continuer le travail (application,
+évaluation finale…) sans refaire les téléchargements ni les entraînements.
+
+**Dans le dépôt Git** (rien à faire) : `models/*.pt` (3 modèles finaux + 5 modèles « sans le fold k »),
+`data/clean/` (tableau des vidéos, classes, folds par signeur, probabilités d'évaluation, flux simulés),
+`data/subset.csv`, `data/vocab.txt`.
+
+**Hors dépôt, dans une archive** (trop lourde pour Git) : `signword_data.zip`, qui contient
+`data/clean/dataset_L48.npz` (fenêtres normalisées) et `data/keypoints/` (points clés de toutes les vidéos).
+Lien de téléchargement : **LIEN_A_AJOUTER**.
+
+```bash
+git clone https://github.com/imo-ne/SignWrod-.git && cd SignWrod-
+# installer l'environnement : voir la section 5
+# télécharger signword_data.zip, le placer à la racine du projet, puis :
+tar -xf signword_data.zip                     # recrée data/clean/dataset_L48.npz et data/keypoints/
+python scripts/00_check_setup.py              # doit finir par « Tout est prêt »
+```
+
+Les vidéos (1,9 Go) ne sont **pas** nécessaires pour continuer. Ensuite, aller directement à la
+[section 13](#13-pour-continuer--ce-quil-reste-à-faire) et lire la section 11 (règles à respecter).
 
 ## 2. Contexte et historique du projet
 
@@ -258,6 +283,7 @@ python scripts/21_stream_eval.py --thr 0.7 --k 3 # analyser un autre réglage (o
 | `19_train_final.py` | Entraîne les modèles à livrer sur tout le dev (3 graines). Avec `--holdout`, entraîne 5 modèles « sans le fold k » pour tester le flux continu sur des signeurs jamais vus. |
 | `20_stream_probs.py` | Pour chaque signeur de dev, colle ses vidéos bout à bout (avec un blanc entre elles), fait glisser la fenêtre (pas de 4 images) et calcule les probabilités avec le modèle qui n'a pas vu ce signeur. |
 | `21_stream_eval.py` | Applique seuil et persistance, compte détectées / confondues / manquées, fausses alarmes **par heure** et délai de détection ; analyse l'origine des fausses alarmes. |
+| `00_check_setup.py` | Vérifie que l'installation est complète (fichiers, archive de données, chargement des 3 modèles) sans rien entraîner ni ouvrir le test. |
 | `sw_utils.py` | Fonctions communes : augmentations, construction des entrées du réseau, rapports d'évaluation, courbes de seuil. Ordre des 49 points : 0 nez · 1-2 épaules G/D · 3-4 coudes · 5-6 poignets · 7-27 main gauche · 28-48 main droite. |
 | `sw_model.py` | Le réseau GRU et le chargement / la moyenne des modèles sauvegardés. |
 | `sw_stream.py` | Fenêtre glissante, porte « au moins 8 images avec une main », normalisation d'une fenêtre, **`AlertDetector`** (seuil + persistance + silence après alerte). Réutilisable tel quel par une application temps réel. |
@@ -270,9 +296,9 @@ python scripts/21_stream_eval.py --thr 0.7 --k 3 # analyser un autre réglage (o
 
 ```
 config/emergency_signs.txt
-scripts/                  scripts numérotés, sw_*.py et notebooks 06-08
+scripts/                  scripts numérotés (00_check_setup.py : vérifie l'installation), sw_*.py et notebooks 06-08
 reports/                  figures et comptages
-data/                     (non versionné)
+data/                     (vidéos, points clés et dataset_L48.npz non versionnés ; petits fichiers de data/clean/ versionnés)
   asl_raw/ASL_Citizen/splits/{train,val,test}.csv      métadonnées officielles
   asl_raw/ASL_Citizen/videos/*.mp4                     vidéos téléchargées
   how2sign/                                            transcriptions
@@ -281,7 +307,7 @@ data/                     (non versionné)
   clean/emergency_table.csv, classes.json, signer_folds.csv, keypoints_quality.csv
   clean/dataset_L48.npz                                fenêtres normalisées
   clean/oof_*.npy|csv, threshold_curve*.csv, stream_probs.pkl     sorties d'évaluation
-models/                   (non versionné)  gru_final_s*.pt, gru_fold{k}_s*.pt
+models/                   gru_final_s*.pt (livrés) et gru_fold{k}_s*.pt (évaluation en continu)
 ```
 
 - **`data/keypoints/*.npy`** : `(T, 75, 3)` en float32. Lignes 0-32 : pose ; 33-53 : main gauche ; 54-74 : main
