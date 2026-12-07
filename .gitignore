@@ -1,0 +1,19 @@
+# environnement et caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# données (lourdes, licences : à télécharger soi-même, voir README)
+data/
+*.zip
+*.mp4
+*.npy
+*.npz
+
+# modèles entraînés et sorties locales
+models/
+*.pt
+alerts_log.csv
