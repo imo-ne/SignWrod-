@@ -1,0 +1,11 @@
+# Python 3.10 ou 3.11 recommandé (MediaPipe 0.10.14 n'est pas disponible pour les versions trop récentes)
+numpy
+pandas
+scikit-learn
+torch
+opencv-python
+mediapipe==0.10.14
+tqdm
+remotezip
+matplotlib
+jupyter
