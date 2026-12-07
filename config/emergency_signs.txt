@@ -1,0 +1,9 @@
+# Signes d'urgence (un par ligne, glose ASL Citizen en majuscules).
+# Pour ajouter un signe plus tard : ajouter une ligne, puis relancer scripts/10_build_table.py
+HELP
+FIRE
+DANGER
+ACCIDENT
+BLEED
+SICK
+PAIN
