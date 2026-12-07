@@ -39,7 +39,7 @@ check(len(models) == 3, f"models/gru_final_s*.pt ({len(models)} trouvés sur 3)"
 
 print("\n2. Archive de données (gros fichiers, hors dépôt)")
 for f in BIG:
-    check(os.path.exists(f), f, f"{f} : absent. Télécharger l'archive signword_data.zip (lien dans le README, section 1bis) "
+    check(os.path.exists(f), f, f"{f} : absent. Télécharger l'archive signword_data.zip (lien dans le README) "
                                 "et la dézipper à la racine du projet.")
 n_kp = len(glob.glob("data/keypoints/*.npy"))
 check(n_kp >= 3241, f"data/keypoints/*.npy ({n_kp} fichiers, attendu ≥ 3241)",
@@ -75,4 +75,4 @@ if problems:
     for p in problems:
         print("  -", p)
     sys.exit(1)
-print("Tout est prêt : vous pouvez continuer sans rien réentraîner (voir README, section 13).")
+print("Tout est prêt : vous pouvez continuer sans rien réentraîner.")
