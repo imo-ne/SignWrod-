@@ -1,11 +1,12 @@
-# Python 3.10 ou 3.11 recommandé (MediaPipe 0.10.14 n'est pas disponible pour les versions trop récentes)
-numpy
-pandas
-scikit-learn
-torch
-opencv-python
+# Versions exactes utilisées pour développer et évaluer le projet (Python 3.12.6, Windows).
+# Si l'installation échoue sur une autre machine, retirer les "==version" et réinstaller.
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+torch==2.15.0
+opencv-contrib-python==5.0.0.93
 mediapipe==0.10.14
-tqdm
-remotezip
-matplotlib
+tqdm==4.70.1
+remotezip==0.12.6
+matplotlib==3.11.2
 jupyter
